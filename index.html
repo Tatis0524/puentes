@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puentes & Ríos — Ingeniería Civil</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Outfit:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1c22;
+  --ink2: #2c3040;
+  --paper: #f5f0e8;
+  --paper2: #ede7d9;
+  --paper3: #e2dace;
+  --rust: #8b3a2a;
+  --rust-light: #c45a3e;
+  --teal: #2a5c6e;
+  --teal-light: #3d8099;
+  --gold: #b8860b;
+  --muted: #7a7060;
+  --white: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(26,28,34,0.96);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--paper);
+  letter-spacing: 1px;
+}
+.nav-logo span { color: #c45a3e; font-style: italic; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,240,232,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--paper); }
+
+/* ─── COVER ─── */
+.cover {
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 80px 24px 60px;
+  text-align: center;
+}
+.cover-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.cover-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 30% 50%, rgba(139,58,42,0.18), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 75% 55%, rgba(42,92,110,0.15), transparent 70%);
+}
+.cover-kicker {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--rust-light);
+  margin-bottom: 32px;
+  position: relative;
+}
+.cover h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--paper);
+  position: relative;
+  letter-spacing: -2px;
+}
+.cover h1 em {
+  font-style: italic;
+  color: var(--rust-light);
+  display: block;
+}
+.cover-subtitle {
+  font-size: 14px; font-weight: 300;
+  color: rgba(245,240,232,0.45);
+  max-width: 480px;
+  margin: 28px auto 0;
+  line-height: 1.8;
+  position: relative;
+}
+.cover-divider {
+  width: 1px; height: 80px;
+  background: linear-gradient(to bottom, transparent, rgba(245,240,232,0.25), transparent);
+  margin: 48px auto 0;
+  position: relative;
+}
+.scroll-hint {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px; letter-spacing: 3px;
+  color: rgba(245,240,232,0.25);
+  margin-top: 12px;
+  position: relative;
+}
+.cover-nav-pills {
+  display: flex; gap: 12px; margin-top: 48px; position: relative; flex-wrap: wrap; justify-content: center;
+}
+.pill {
+  padding: 10px 24px;
+  border-radius: 2px;
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  text-decoration: none; font-weight: 500;
+  transition: all 0.25s;
+}
+.pill-primary {
+  background: var(--rust);
+  color: var(--white);
+  border: 1px solid var(--rust);
+}
+.pill-primary:hover { background: var(--rust-light); }
+.pill-outline {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid rgba(245,240,232,0.25);
+}
+.pill-outline:hover { border-color: var(--paper); background: rgba(245,240,232,0.05); }
+
+/* ─── SHARED ─── */
+.section { padding: 100px 0; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+.container-narrow { max-width: 800px; margin: 0 auto; padding: 0 32px; }
+
+.tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.tag::before { content: ''; display: block; width: 28px; height: 1px; }
+.tag-rust { color: var(--rust); }
+.tag-rust::before { background: var(--rust); }
+.tag-teal { color: var(--teal); }
+.tag-teal::before { background: var(--teal); }
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+.section-title em { font-style: italic; }
+.section-intro {
+  font-size: 15px; font-weight: 300; line-height: 1.85;
+  color: var(--muted);
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+/* ─── SECTION 1: PUENTES ─── */
+#puentes { background: var(--paper); }
+
+.bridges-header { margin-bottom: 72px; }
+
+/* Bridge type cards */
+.bridge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 80px;
+}
+.bridge-card {
+  background: var(--white);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-bottom: 3px solid transparent;
+  animation: fadeUp 0.6s ease both;
+}
+.bridge-card:nth-child(1) { animation-delay: 0.05s; }
+.bridge-card:nth-child(2) { animation-delay: 0.10s; }
+.bridge-card:nth-child(3) { animation-delay: 0.15s; }
+.bridge-card:nth-child(4) { animation-delay: 0.20s; }
+.bridge-card:nth-child(5) { animation-delay: 0.25s; }
+.bridge-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.bridge-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(26,28,34,0.12);
+  border-bottom-color: var(--rust);
+  z-index: 2;
+}
+.bridge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem; font-weight: 300;
+  color: rgba(26,28,34,0.06);
+  line-height: 1;
+  position: absolute; top: 16px; right: 20px;
+  transition: color 0.3s;
+}
+.bridge-card:hover .bridge-num { color: rgba(139,58,42,0.1); }
+.bridge-icon {
+  font-size: 28px; margin-bottom: 16px; display: block;
+  line-height: 1;
+}
+.bridge-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600;
+  margin-bottom: 12px; color: var(--ink);
+}
+.bridge-meta {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 14px;
+  display: block;
+}
+.bridge-card p {
+  font-size: 13.5px; font-weight: 300;
+  color: var(--muted); line-height: 1.75;
+}
+.bridge-card p + p { margin-top: 10px; }
+.bridge-detail {
+  margin-top: 16px; padding-top: 16px;
+  border-top: 1px solid var(--paper3);
+}
+.bridge-detail-row {
+  display: flex; gap: 6px; font-size: 12.5px; margin-bottom: 6px;
+  align-items: flex-start;
+}
+.bridge-detail-label {
+  font-weight: 500; color: var(--ink2); min-width: 80px; flex-shrink: 0;
+}
+.bridge-detail-val { color: var(--muted); font-weight: 300; }
+
+/* Others / lesser-known */
+.others-header {
+  margin-bottom: 32px;
+}
+.others-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 300;
+  color: var(--ink);
+}
+.others-list {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+}
+.other-card {
+  background: var(--paper2);
+  border-left: 3px solid var(--teal);
+  padding: 20px 24px;
+}
+.other-name {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600; font-size: 0.95rem;
+  color: var(--ink); margin-bottom: 6px;
+}
+.other-card p { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* ─── SECTION 2: RÍOS ─── */
+#rios { background: var(--ink2); color: var(--paper); }
+
+.river-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  margin-top: 60px;
+}
+.river-section-title { color: var(--paper); }
+.river-intro { color: rgba(245,240,232,0.55); }
+
+.river-char-list { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+.river-char {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(245,240,232,0.08);
+  display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: start;
+}
+.river-char:first-child { border-top: 1px solid rgba(245,240,232,0.08); }
+.river-char-key {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  padding-top: 2px;
+}
+.river-char-val {
+  font-size: 14px; font-weight: 300;
+  color: rgba(245,240,232,0.75);
+  line-height: 1.7;
+}
+.river-char-val strong { color: var(--paper); font-weight: 500; }
+
+.river-classification {
+  margin-top: 48px;
+  background: rgba(139,58,42,0.15);
+  border: 1px solid rgba(139,58,42,0.3);
+  border-radius: 4px;
+  padding: 28px;
+}
+.river-class-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--rust-light);
+  margin-bottom: 10px;
+}
+.river-class-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 300;
+  color: var(--paper);
+  margin-bottom: 12px;
+}
+.river-class-desc { font-size: 13.5px; color: rgba(245,240,232,0.6); line-height: 1.75; font-weight: 300; }
+
+/* River SVG illustration */
+.river-illustration {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px;
+  overflow: hidden;
+  position: sticky; top: 80px;
+}
+.river-illustration svg { display: block; width: 100%; height: auto; }
+.river-ill-caption {
+  padding: 14px 20px;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px; letter-spacing: 2px;
+  color: rgba(245,240,232,0.3);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ─── SECTION 3: CASO DE ESTUDIO ─── */
+#caso { background: var(--paper); }
+
+.case-intro-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  margin-top: 60px; margin-bottom: 80px; align-items: center;
+}
+.case-bridge-vis {
+  background: var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.case-bridge-vis svg { display: block; width: 100%; height: auto; }
+.vis-caption {
+  padding: 12px 20px;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px; letter-spacing: 2px;
+  color: rgba(245,240,232,0.3);
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.verdict-block { }
+.verdict-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 300; line-height: 1.1;
+  color: var(--ink); margin-bottom: 20px;
+}
+.verdict-title em { font-style: italic; color: var(--rust); }
+.verdict-desc { font-size: 14.5px; font-weight: 300; color: var(--muted); line-height: 1.85; }
+.verdict-desc + .verdict-desc { margin-top: 14px; }
+
+/* Justification table */
+.just-table-wrap { overflow-x: auto; margin-top: 60px; }
+.just-table-header {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 300;
+  margin-bottom: 24px;
+}
+table {
+  width: 100%; border-collapse: collapse;
+}
+thead tr { background: var(--ink); color: var(--paper); }
+th {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px; letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: 14px 20px; text-align: left;
+  border: none;
+}
+td {
+  padding: 18px 20px;
+  font-size: 13.5px; font-weight: 300;
+  color: var(--muted);
+  border-bottom: 1px solid var(--paper3);
+  vertical-align: top;
+  line-height: 1.6;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(odd) td { background: var(--white); }
+tbody tr:nth-child(even) td { background: var(--paper2); }
+td:first-child { font-weight: 500; color: var(--ink2); }
+td:last-child { color: var(--teal); font-weight: 400; }
+
+/* Factors grid */
+.factors-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  margin-top: 60px;
+}
+.factor-card {
+  padding: 32px 28px;
+  background: var(--white);
+  border-top: 3px solid transparent;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.factor-card:hover {
+  border-top-color: var(--teal);
+  transform: translateY(-4px);
+}
+.factor-num {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px; letter-spacing: 3px;
+  color: var(--teal); margin-bottom: 12px;
+}
+.factor-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600; font-size: 0.95rem;
+  color: var(--ink); margin-bottom: 10px;
+}
+.factor-card p { font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* Final verdict */
+.final-verdict {
+  margin-top: 80px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 64px;
+  border-radius: 4px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.fv-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--rust-light);
+  margin-bottom: 16px;
+}
+.fv-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300;
+  line-height: 1.15; color: var(--paper);
+  margin-bottom: 20px;
+}
+.fv-title em { font-style: italic; color: var(--rust-light); }
+.fv-desc { font-size: 14px; font-weight: 300; color: rgba(245,240,232,0.6); line-height: 1.8; }
+.fv-stats { display: flex; flex-direction: column; gap: 24px; }
+.fv-stat-row { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.fv-stat-row:last-child { border-bottom: none; }
+.fv-stat-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(245,240,232,0.3); margin-bottom: 6px;
+}
+.fv-stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 300;
+  color: var(--paper);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  color: rgba(245,240,232,0.3);
+  text-align: center;
+  padding: 40px 24px;
+  font-family: 'Fira Code', monospace;
+  font-size: 10px; letter-spacing: 3px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .bridge-grid { grid-template-columns: repeat(2, 1fr); }
+  .others-list { grid-template-columns: 1fr; }
+  .river-split { grid-template-columns: 1fr; }
+  .case-intro-grid { grid-template-columns: 1fr; }
+  .factors-grid { grid-template-columns: 1fr 1fr; }
+  .final-verdict { grid-template-columns: 1fr; padding: 40px 28px; }
+  nav { padding: 0 24px; }
+}
+@media (max-width: 600px) {
+  .bridge-grid { grid-template-columns: 1fr; }
+  .factors-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ingeniería <span>Civil</span></div>
+  <ul class="nav-links">
+    <li><a href="#puentes">Puentes</a></li>
+    <li><a href="#rios">Ríos</a></li>
+    <li><a href="#caso">Caso de Estudio</a></li>
+  </ul>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="cover-kicker">Universidad de Santander · Ingeniería Civil</div>
+  <h1>Puentes<em>&amp; Ríos</em></h1>
+  <p class="cover-subtitle">Estudio tipológico de estructuras de cruce, caracterización de ríos de montaña y propuesta de diseño óptimo para el Cañón Chicamocha.</p>
+  <div class="cover-nav-pills">
+    <a href="#puentes" class="pill pill-primary">Explorar</a>
+    <a href="#caso" class="pill pill-outline">Ver Propuesta</a>
+  </div>
+  <div class="cover-divider"></div>
+  <div class="scroll-hint">scroll para continuar</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 1: TIPOS DE PUENTES
+══════════════════════════════════════════ -->
+<section class="section" id="puentes">
+  <div class="container">
+
+    <div class="bridges-header">
+      <div class="tag tag-rust">Sección 01</div>
+      <h2 class="section-title">Tipología de<br><em>Puentes</em></h2>
+      <p class="section-intro">Un puente es una estructura diseñada para salvar obstáculos naturales o artificiales. Su tipología depende de cómo se distribuyen las cargas, del material empleado y del entorno donde se construye.</p>
+    </div>
+
+    <!-- BRIDGE CARDS -->
+    <div class="bridge-grid">
+
+      <div class="bridge-card">
+        <span class="bridge-num">01</span>
+        <span class="bridge-icon">🏗️</span>
+        <div class="bridge-name">Atirantado</div>
+        <span class="bridge-meta">Cable-stayed</span>
+        <p>Uno o más pilones de los que parten cables inclinados (tirantes) que sostienen directamente el tablero. Transmite fuerzas de compresión hacia las torres y de tracción hacia los cimientos.</p>
+        <div class="bridge-detail">
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Materiales</span>
+            <span class="bridge-detail-val">Hormigón armado, acero de alta resistencia</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Luz típica</span>
+            <span class="bridge-detail-val">200 – 1.000 m</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Uso ideal</span>
+            <span class="bridge-detail-val">Ríos caudalosos, bahías, puertos, vías icónicas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bridge-card">
+        <span class="bridge-num">02</span>
+        <span class="bridge-icon">🌉</span>
+        <div class="bridge-name">Arco</div>
+        <span class="bridge-meta">Arch bridge</span>
+        <p>Estructura curva que trabaja principalmente a compresión, transfiriendo el peso del puente hacia los estribos en los extremos. Puede sostener el tablero por encima o por debajo del arco.</p>
+        <div class="bridge-detail">
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Materiales</span>
+            <span class="bridge-detail-val">Piedra, hormigón armado, acero</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Luz típica</span>
+            <span class="bridge-detail-val">50 – 500 m</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Uso ideal</span>
+            <span class="bridge-detail-val">Cañones, gargantas rocosas, suelo firme</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bridge-card">
+        <span class="bridge-num">03</span>
+        <span class="bridge-icon">🏛️</span>
+        <div class="bridge-name">Viga</div>
+        <span class="bridge-meta">Beam bridge</span>
+        <p>El diseño más sencillo: plataforma horizontal apoyada sobre pilares. El tablero trabaja a flexión; la parte superior se comprime mientras la inferior se estira. Es el más económico para distancias cortas.</p>
+        <div class="bridge-detail">
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Materiales</span>
+            <span class="bridge-detail-val">Vigas en "I", hormigón pretensado, madera</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Luz típica</span>
+            <span class="bridge-detail-val">10 – 100 m</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Uso ideal</span>
+            <span class="bridge-detail-val">Pasos urbanos, autopistas, ríos estrechos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bridge-card">
+        <span class="bridge-num">04</span>
+        <span class="bridge-icon">🌁</span>
+        <div class="bridge-name">Colgante</div>
+        <span class="bridge-meta">Suspension bridge</span>
+        <p>El tablero cuelga de cables verticales sujetos a dos grandes cables principales anclados en tierra. Permite salvar las distancias más largas posibles en la ingeniería de puentes.</p>
+        <div class="bridge-detail">
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Materiales</span>
+            <span class="bridge-detail-val">Cables de acero trenzado, torres de acero</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Luz típica</span>
+            <span class="bridge-detail-val">300 – 2.000+ m</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Uso ideal</span>
+            <span class="bridge-detail-val">Grandes bahías, estuarios, estrechos marítimos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bridge-card">
+        <span class="bridge-num">05</span>
+        <span class="bridge-icon">🔩</span>
+        <div class="bridge-name">Armadura</div>
+        <span class="bridge-meta">Truss bridge</span>
+        <p>Red de elementos conectados formando triángulos para distribuir esfuerzos. Cada barra trabaja exclusivamente a tracción o compresión, logrando una estructura muy rígida y ligera.</p>
+        <div class="bridge-detail">
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Materiales</span>
+            <span class="bridge-detail-val">Acero estructural, madera pesada</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Luz típica</span>
+            <span class="bridge-detail-val">50 – 300 m</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Uso ideal</span>
+            <span class="bridge-detail-val">Ferrocarriles, climas extremos, viento y nieve</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bridge-card">
+        <span class="bridge-num">06</span>
+        <span class="bridge-icon">⚙️</span>
+        <div class="bridge-name">Móvil</div>
+        <span class="bridge-meta">Movable bridge</span>
+        <p>Secciones mecánicas diseñadas para elevarse, girar o rodar. Permite el paso de tráfico marítimo sin necesidad de construir una gran altura fija. Usa contrapesos y motores hidráulicos.</p>
+        <div class="bridge-detail">
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Materiales</span>
+            <span class="bridge-detail-val">Acero, hormigón macizo en las bases</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Luz típica</span>
+            <span class="bridge-detail-val">20 – 120 m</span>
+          </div>
+          <div class="bridge-detail-row">
+            <span class="bridge-detail-label">Uso ideal</span>
+            <span class="bridge-detail-val">Canales, puertos, ríos con navegación activa</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /bridge-grid -->
+
+    <!-- OTROS TIPOS -->
+    <div class="others-header">
+      <div class="tag tag-teal">Tipología adicional</div>
+      <h3>Otros tipos de puentes</h3>
+    </div>
+    <div class="others-list">
+      <div class="other-card">
+        <div class="other-name">Cantilever (Voladizo)</div>
+        <p>Vigas proyectadas desde pilares centrales que se encuentran en el centro. Ideal para ríos profundos o desfiladeros donde no es posible colocar soportes temporales durante la construcción.</p>
+      </div>
+      <div class="other-card">
+        <div class="other-name">Pontones (Flotante)</div>
+        <p>Barcazas herméticas sostienen el tablero sobre el agua. Se usa temporalmente en operaciones militares o en bahías muy profundas donde los pilares serían inviables técnica o económicamente.</p>
+      </div>
+      <div class="other-card">
+        <div class="other-name">Arco Atirantado — Bowstring</div>
+        <p>Híbrido entre arco y viga: el arco está unido por el propio tablero, funcionando como la cuerda de un arco de flecha. Útil en suelos blandos donde los estribos no resistirían el empuje lateral.</p>
+      </div>
+      <div class="other-card">
+        <div class="other-name">Extradorsado</div>
+        <p>Mezcla entre viga de cajón y atirantado. Pilones más bajos y cables de ángulo agudo. Para luces intermedias que requieren rigidez con menor impacto visual que un gran atirantado.</p>
+      </div>
+      <div class="other-card">
+        <div class="other-name">Banda Tesa — Stress Ribbon</div>
+        <p>Estructura muy delgada de hormigón que adopta la forma de catenaria natural entre dos apoyos. Principalmente para pasos peatonales o ciclovías en entornos naturales con mínimo impacto visual.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 2: RÍOS
+══════════════════════════════════════════ -->
+<section class="section" id="rios">
+  <div class="container">
+    <div class="river-split">
+
+      <!-- Left: text -->
+      <div>
+        <div class="tag tag-rust">Sección 02</div>
+        <h2 class="section-title river-section-title">El Río de<br><em>Montaña</em></h2>
+        <p class="section-intro river-intro">Los ríos de montaña en su curso alto presentan condiciones extremas que representan un desafío único para la ingeniería de estructuras.</p>
+
+        <div class="river-char-list">
+          <div class="river-char">
+            <div class="river-char-key">Topografía</div>
+            <div class="river-char-val">Valle de alta montaña con <strong>pendientes pronunciadas</strong>. Cañones con paredes de roca vertical casi desnudas. Cumbres rocosas y nevadas en el horizonte.</div>
+          </div>
+          <div class="river-char">
+            <div class="river-char-key">Ancho</div>
+            <div class="river-char-val"><strong>Cauce estrecho</strong>, típico de un curso alto encajonado en el relieve donde la erosión es predominantemente vertical.</div>
+          </div>
+          <div class="river-char">
+            <div class="river-char-key">Profundidad</div>
+            <div class="river-char-val"><strong>Poco profundo</strong> en general. Rocas que sobresalen indican un lecho irregular y somero en muchos tramos.</div>
+          </div>
+          <div class="river-char">
+            <div class="river-char-key">Velocidad</div>
+            <div class="river-char-val"><strong>Alta</strong>. La presencia de agua blanca (espuma) confirma flujo turbulento y rápido por el fuerte desnivel del terreno.</div>
+          </div>
+          <div class="river-char">
+            <div class="river-char-key">Lecho</div>
+            <div class="river-char-val"><strong>Piedras grandes, cantos rodados y rocas masivas</strong>. La fuerza de la corriente puede mover sedimentos de gran tamaño.</div>
+          </div>
+          <div class="river-char">
+            <div class="river-char-key">Agua</div>
+            <div class="river-char-val"><strong>Clara y cristalina</strong>, con poca suspensión de arcillas. Temperatura fría, posiblemente alimentada por deshielo.</div>
+          </div>
+          <div class="river-char">
+            <div class="river-char-key">Accidentes</div>
+            <div class="river-char-val"><strong>Cascadas y saltos de agua</strong> evidentes. El río salva desniveles abruptos de forma constante a lo largo de su recorrido.</div>
+          </div>
+        </div>
+
+        <div class="river-classification">
+          <div class="river-class-label">Clasificación</div>
+          <div class="river-class-title">Río de Montaña<br>en Curso Alto</div>
+          <p class="river-class-desc">También llamado "río joven", se caracteriza por su gran energía erosiva vertical, valles en forma de "V", flujo turbulento y transporte de sedimentos gruesos. La presencia de montañas nevadas sugiere alimentación por deshielo, lo que implica crecidas estacionales repentinas de gran magnitud.</p>
+        </div>
+      </div>
+
+      <!-- Right: illustration -->
+      <div>
+        <div class="river-illustration">
+          <svg viewBox="0 0 440 560" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sky -->
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a2a3a"/>
+                <stop offset="100%" stop-color="#2c3e50"/>
+              </linearGradient>
+              <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4a8fa8"/>
+                <stop offset="100%" stop-color="#2c6e85"/>
+              </linearGradient>
+              <linearGradient id="rockL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5a5a5a"/>
+                <stop offset="100%" stop-color="#3a3a3a"/>
+              </linearGradient>
+              <linearGradient id="rockR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4a4a4a"/>
+                <stop offset="100%" stop-color="#2a2a2a"/>
+              </linearGradient>
+              <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#dde6ee"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Background sky -->
+            <rect width="440" height="560" fill="url(#skyG)"/>
+
+            <!-- Stars -->
+            <circle cx="60" cy="30" r="1" fill="white" opacity="0.6"/>
+            <circle cx="130" cy="15" r="1.2" fill="white" opacity="0.5"/>
+            <circle cx="220" cy="25" r="0.8" fill="white" opacity="0.7"/>
+            <circle cx="310" cy="10" r="1" fill="white" opacity="0.4"/>
+            <circle cx="390" cy="35" r="1.2" fill="white" opacity="0.6"/>
+            <circle cx="400" cy="15" r="0.8" fill="white" opacity="0.5"/>
+            <circle cx="45" cy="55" r="0.8" fill="white" opacity="0.4"/>
+            <circle cx="350" cy="50" r="1" fill="white" opacity="0.5"/>
+
+            <!-- Distant mountains / snow peaks -->
+            <polygon points="80,140 140,60 200,140" fill="#374a5e"/>
+            <polygon points="140,60 170,80 140,90 110,80" fill="url(#snowG)" opacity="0.85"/>
+            <polygon points="200,150 270,55 340,150" fill="#2d3f52"/>
+            <polygon points="270,55 305,78 270,88 235,78" fill="url(#snowG)" opacity="0.9"/>
+            <polygon points="300,155 360,75 420,155" fill="#3a4f62"/>
+            <polygon points="360,75 388,96 360,106 332,96" fill="url(#snowG)" opacity="0.8"/>
+
+            <!-- Left canyon wall -->
+            <path d="M0,120 L0,560 L145,560 L130,480 L110,420 L125,360 L100,300 L115,240 L90,180 L120,140 Z"
+                  fill="url(#rockL)"/>
+            <!-- Left wall texture lines -->
+            <path d="M30,200 Q60,210 80,230" stroke="#2a2a2a" stroke-width="1" fill="none" opacity="0.5"/>
+            <path d="M20,280 Q55,295 90,310" stroke="#2a2a2a" stroke-width="1" fill="none" opacity="0.4"/>
+            <path d="M10,360 Q50,375 100,385" stroke="#2a2a2a" stroke-width="1" fill="none" opacity="0.4"/>
+            <path d="M25,440 Q65,452 115,460" stroke="#2a2a2a" stroke-width="1" fill="none" opacity="0.3"/>
+            <!-- Left vegetation -->
+            <ellipse cx="25" cy="195" rx="18" ry="10" fill="#1a3a1a" opacity="0.8"/>
+            <ellipse cx="55" cy="180" rx="14" ry="8" fill="#1e4a1e" opacity="0.7"/>
+            <ellipse cx="80" cy="200" rx="16" ry="9" fill="#163016" opacity="0.8"/>
+            <ellipse cx="40" cy="330" rx="12" ry="7" fill="#1a3a1a" opacity="0.6"/>
+            <ellipse cx="70" cy="350" rx="14" ry="8" fill="#1e4a1e" opacity="0.6"/>
+
+            <!-- Right canyon wall -->
+            <path d="M440,120 L440,560 L295,560 L310,480 L330,420 L315,360 L340,300 L325,240 L350,180 L320,140 Z"
+                  fill="url(#rockR)"/>
+            <!-- Right wall texture -->
+            <path d="M410,210 Q380,220 360,240" stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.5"/>
+            <path d="M420,290 Q385,305 350,315" stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.4"/>
+            <path d="M430,370 Q390,382 340,390" stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.4"/>
+            <!-- Right vegetation -->
+            <ellipse cx="415" cy="190" rx="16" ry="9" fill="#1a3a1a" opacity="0.8"/>
+            <ellipse cx="385" cy="175" rx="13" ry="7" fill="#1e4a1e" opacity="0.7"/>
+            <ellipse cx="360" cy="195" rx="15" ry="8" fill="#163016" opacity="0.8"/>
+            <ellipse cx="400" cy="340" rx="12" ry="7" fill="#1a3a1a" opacity="0.6"/>
+            <ellipse cx="370" cy="360" rx="13" ry="7" fill="#1e4a1e" opacity="0.6"/>
+
+            <!-- River base -->
+            <path d="M145,560 L295,560 L285,480 L275,420 L290,380 L270,340 L285,300 L265,260 L280,220 L260,180 L275,150 L220,130 L165,150 L180,180 L160,220 L175,260 L155,300 L170,340 L150,380 L165,420 L155,480 Z"
+                  fill="url(#waterG)" opacity="0.9"/>
+
+            <!-- River foam / whitewater -->
+            <ellipse cx="220" cy="200" rx="22" ry="8" fill="white" opacity="0.35"/>
+            <ellipse cx="205" cy="270" rx="18" ry="6" fill="white" opacity="0.3"/>
+            <ellipse cx="235" cy="340" rx="20" ry="7" fill="white" opacity="0.35"/>
+            <ellipse cx="215" cy="410" rx="16" ry="6" fill="white" opacity="0.28"/>
+            <ellipse cx="228" cy="480" rx="24" ry="8" fill="white" opacity="0.3"/>
+
+            <!-- Rocks in river -->
+            <ellipse cx="190" cy="300" rx="12" ry="7" fill="#5a5a5a"/>
+            <ellipse cx="250" cy="350" rx="10" ry="6" fill="#4a4a4a"/>
+            <ellipse cx="210" cy="430" rx="8" ry="5" fill="#555"/>
+            <ellipse cx="245" cy="260" rx="9" ry="5" fill="#4a4a4a"/>
+
+            <!-- Cascade line -->
+            <path d="M175,365 Q200,370 220,368 Q240,366 265,370" stroke="white" stroke-width="2" fill="none" opacity="0.5"/>
+            <path d="M180,380 Q200,388 220,385 Q240,382 260,388" stroke="white" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+            <!-- Small waterfall drop -->
+            <path d="M190,240 L195,255 M210,238 L215,253 M230,239 L235,254 M250,241 L254,256"
+                  stroke="white" stroke-width="1.5" opacity="0.5" stroke-linecap="round"/>
+
+            <!-- River shimmer highlights -->
+            <path d="M170,200 Q200,205 220,202 Q245,199 270,204" stroke="rgba(255,255,255,0.25)" stroke-width="1" fill="none"/>
+            <path d="M162,320 Q195,327 220,324 Q248,321 275,328" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+            <path d="M157,450 Q195,458 220,455 Q250,452 278,459" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+
+            <!-- Label -->
+            <text x="220" y="545" text-anchor="middle" font-family="monospace" font-size="9" fill="rgba(255,255,255,0.3)" letter-spacing="3">RÍO DE MONTAÑA · CURSO ALTO</text>
+          </svg>
+          <div class="river-ill-caption">Ilustración esquemática — Cañón de montaña</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 3: CASO DE ESTUDIO
+══════════════════════════════════════════ -->
+<section class="section" id="caso">
+  <div class="container">
+
+    <div class="tag tag-rust">Sección 03</div>
+    <h2 class="section-title">Caso de <em>Estudio</em></h2>
+    <p class="section-intro">Aplicación práctica: selección del tipo de puente más adecuado para cruzar un río de montaña en el Cañón Chicamocha, Santander.</p>
+    <img src="rio.jpg" alt="Fotografía del Cañón Chicamocha" style="margin-top: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+    <div class="case-intro-grid">
+      <!-- SVG: Puente Atirantado en cañón -->
+      <div>
+        <div class="case-bridge-vis">
+          <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="canyonSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0d1520"/>
+                <stop offset="100%" stop-color="#1a2a3a"/>
+              </linearGradient>
+              <linearGradient id="canyonRockL" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3a3a3a"/>
+                <stop offset="100%" stop-color="#555"/>
+              </linearGradient>
+              <linearGradient id="canyonRockR" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0%" stop-color="#3a3a3a"/>
+                <stop offset="100%" stop-color="#555"/>
+              </linearGradient>
+              <linearGradient id="riverW" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3a7a9a"/>
+                <stop offset="100%" stop-color="#1a5a7a"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="480" height="320" fill="url(#canyonSky)"/>
+
+            <!-- Stars -->
+            <circle cx="40" cy="20" r="1" fill="white" opacity="0.5"/>
+            <circle cx="100" cy="10" r="0.8" fill="white" opacity="0.6"/>
+            <circle cx="200" cy="18" r="1" fill="white" opacity="0.4"/>
+            <circle cx="320" cy="8" r="1" fill="white" opacity="0.5"/>
+            <circle cx="420" cy="22" r="0.8" fill="white" opacity="0.6"/>
+            <circle cx="460" cy="12" r="1" fill="white" opacity="0.4"/>
+
+            <!-- Left canyon wall -->
+            <path d="M0,60 L0,320 L170,320 L155,260 L140,200 L155,150 L130,100 L150,70 Z"
+                  fill="url(#canyonRockL)"/>
+            <path d="M30,120 Q70,130 110,150" stroke="#2a2a2a" stroke-width="1" fill="none" opacity="0.5"/>
+            <path d="M20,190 Q65,205 130,215" stroke="#2a2a2a" stroke-width="1" fill="none" opacity="0.4"/>
+            <!-- Left trees -->
+            <ellipse cx="30" cy="85" rx="14" ry="7" fill="#0f2a0f" opacity="0.9"/>
+            <ellipse cx="60" cy="75" rx="12" ry="6" fill="#143014" opacity="0.8"/>
+            <ellipse cx="90" cy="80" rx="13" ry="7" fill="#0f2a0f" opacity="0.9"/>
+
+            <!-- Right canyon wall -->
+            <path d="M480,60 L480,320 L310,320 L325,260 L340,200 L325,150 L350,100 L330,70 Z"
+                  fill="url(#canyonRockR)"/>
+            <path d="M450,120 Q410,132 370,150" stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.5"/>
+            <path d="M460,190 Q415,205 350,215" stroke="#1a1a1a" stroke-width="1" fill="none" opacity="0.4"/>
+            <!-- Right trees -->
+            <ellipse cx="450" cy="85" rx="14" ry="7" fill="#0f2a0f" opacity="0.9"/>
+            <ellipse cx="420" cy="75" rx="12" ry="6" fill="#143014" opacity="0.8"/>
+            <ellipse cx="390" cy="80" rx="13" ry="7" fill="#0f2a0f" opacity="0.9"/>
+
+            <!-- River at bottom -->
+            <path d="M170,320 L310,320 L300,270 L290,240 L305,220 L285,200 L300,180 L280,175 L240,170 L200,175 L180,180 L195,200 L175,220 L190,240 L180,270 Z"
+                  fill="url(#riverW)" opacity="0.85"/>
+            <!-- River foam -->
+            <ellipse cx="240" cy="200" rx="30" ry="8" fill="white" opacity="0.25"/>
+            <ellipse cx="240" cy="250" rx="22" ry="6" fill="white" opacity="0.2"/>
+            <ellipse cx="240" cy="300" rx="28" ry="7" fill="white" opacity="0.22"/>
+
+            <!-- ══ PUENTE ATIRANTADO ══ -->
+            <!-- Tablero (deck) -->
+            <rect x="130" y="158" width="220" height="6" fill="#c8a96e" rx="1"/>
+            <!-- Tablero road surface -->
+            <rect x="134" y="159" width="212" height="4" fill="#d4b87a" rx="0.5"/>
+            <!-- Carriageway lines -->
+            <line x1="240" y1="160" x2="240" y2="163" stroke="white" stroke-width="1" opacity="0.5"/>
+
+            <!-- Left tower -->
+            <rect x="160" y="80" width="10" height="85" fill="#c8a96e" rx="1"/>
+            <!-- Left tower crossbar -->
+            <rect x="154" y="105" width="22" height="4" fill="#b8994e" rx="0.5"/>
+            <!-- Left tower base anchor -->
+            <rect x="155" y="162" width="20" height="8" fill="#a08030" rx="1"/>
+
+            <!-- Right tower -->
+            <rect x="310" y="80" width="10" height="85" fill="#c8a96e" rx="1"/>
+            <!-- Right tower crossbar -->
+            <rect x="304" y="105" width="22" height="4" fill="#b8994e" rx="0.5"/>
+            <!-- Right tower base anchor -->
+            <rect x="305" y="162" width="20" height="8" fill="#a08030" rx="1"/>
+
+            <!-- Left stay cables (fan) -->
+            <line x1="165" y1="82" x2="135" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.9"/>
+            <line x1="165" y1="85" x2="155" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.85"/>
+            <line x1="165" y1="88" x2="175" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.85"/>
+            <line x1="165" y1="91" x2="195" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.8"/>
+            <line x1="165" y1="94" x2="215" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.75"/>
+            <line x1="165" y1="97" x2="237" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.7"/>
+
+            <!-- Right stay cables (fan) -->
+            <line x1="315" y1="82" x2="345" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.9"/>
+            <line x1="315" y1="85" x2="325" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.85"/>
+            <line x1="315" y1="88" x2="305" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.85"/>
+            <line x1="315" y1="91" x2="285" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.8"/>
+            <line x1="315" y1="94" x2="265" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.75"/>
+            <line x1="315" y1="97" x2="243" y2="161" stroke="#e8c87a" stroke-width="1.2" opacity="0.7"/>
+
+            <!-- Tower tips light -->
+            <circle cx="165" cy="80" r="3" fill="#ffd700" opacity="0.9"/>
+            <circle cx="315" cy="80" r="3" fill="#ffd700" opacity="0.9"/>
+
+            <!-- Road approach left -->
+            <rect x="0" y="158" width="132" height="6" fill="#8a7a5a" rx="0"/>
+            <!-- Road approach right -->
+            <rect x="348" y="158" width="132" height="6" fill="#8a7a5a" rx="0"/>
+
+            <!-- Moon -->
+            <circle cx="420" cy="35" r="20" fill="#f5f0e0" opacity="0.9"/>
+            <circle cx="430" cy="28" r="16" fill="#1a2a3a" opacity="0.9"/>
+
+            <!-- Label -->
+            <text x="240" y="312" text-anchor="middle" font-family="monospace" font-size="8" fill="rgba(200,169,110,0.6)" letter-spacing="2">PUENTE ATIRANTADO · CAÑÓN CHICAMOCHA</text>
+          </svg>
+          <div class="vis-caption">Representación esquemática — Vista frontal del puente propuesto</div>
+        </div>
+      </div>
+
+      <!-- Right: verdict -->
+      <div class="verdict-block">
+        <div class="verdict-title">La solución:<br><em>Puente Atirantado</em></div>
+        <p class="verdict-desc">Tras analizar las características geomorfológicas del Cañón Chicamocha —un río de montaña rápido, encajonado entre paredes de roca escarpadas con acceso limitado de maquinaria— el <strong>Puente Atirantado</strong> emerge como la solución óptima de ingeniería.</p>
+        <p class="verdict-desc">Su capacidad para salvar luces extremas sin apoyos intermedios en el cauce, combinada con su rigidez ante el viento y la posibilidad de construirlo desde las laderas hacia el centro, lo convierte en la respuesta técnica más completa a los desafíos del entorno.</p>
+      </div>
+    </div>
+      <img src="Puente_generado.png" alt="Puente Atirantado" style="margin-top: 40px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);" height="500px" width="auto">
+    <!-- JUSTIFICATION TABLE -->
+    <div class="just-table-wrap">
+      <h3 class="just-table-header">Justificación técnica punto por punto</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Característica del entorno</th>
+            <th>Desafío de ingeniería</th>
+            <th>Ventaja del Puente Atirantado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cañón profundo y pendientes escarpadas</td>
+            <td>Acceso imposible para maquinaria pesada; no se pueden colocar apoyos intermedios en el abismo</td>
+            <td>Las torres se anclan en las laderas y el tablero se "lanza" hacia el centro sin soportes temporales en el vacío</td>
+          </tr>
+          <tr>
+            <td>Río ancho con caudal variable (deshielo)</td>
+            <td>Alto riesgo de socavación: el agua erosiona la base de cualquier pilar en el lecho</td>
+            <td>Permite una luz principal que cruza todo el ancho del río de un solo salto, sin ningún apoyo en el cauce</td>
+          </tr>
+          <tr>
+            <td>Efecto Venturi en el cañón estrecho</td>
+            <td>El viento se acelera al pasar por el espacio reducido, generando fuerzas laterales extremas</td>
+            <td>Perfil aerodinámico del tablero y la red de cables ofrecen alta rigidez torsional y resistencia al viento</td>
+          </tr>
+          <tr>
+            <td>Roca firme en las paredes del cañón</td>
+            <td>Los anclajes deben transferir grandes fuerzas de tracción al suelo de forma segura</td>
+            <td>Las torres se apoyan directamente sobre roca, aprovechando la resistencia natural de la pared del cañón</td>
+          </tr>
+          <tr>
+            <td>Necesidad de conectividad de alta capacidad</td>
+            <td>Se requiere una plataforma nivelada para tráfico vehicular pesado entre las dos mesetas</td>
+            <td>Proporciona un tablero recto y horizontal eliminando las peligrosas vías serpenteantes de descenso</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ENGINEERING FACTORS -->
+    <div style="margin-top: 60px;">
+      <div class="tag tag-teal">Factores de diseño</div>
+      <h3 class="just-table-header">Consideraciones clave para la construcción</h3>
+    </div>
+    <div class="factors-grid">
+      <div class="factor-card">
+        <div class="factor-num">F · 01</div>
+        <div class="factor-title">Hidrología</div>
+        <p>El puente debe diseñarse para una "avenida de diseño" con periodo de retorno de 100 años. Las crecidas por deshielo pueden aumentar el caudal dramáticamente en pocas horas.</p>
+      </div>
+      <div class="factor-card">
+        <div class="factor-num">F · 02</div>
+        <div class="factor-title">Geología</div>
+        <p>Es vital verificar que las paredes rocosas no estén fracturadas ni sean propensas a deslizamientos. El estudio geotécnico define la profundidad y tipo de cimentación de las torres.</p>
+      </div>
+      <div class="factor-card">
+        <div class="factor-num">F · 03</div>
+        <div class="factor-title">Logística constructiva</div>
+        <p>Se requieren métodos como lanzamiento por voladizos sucesivos para avanzar desde los dos extremos hacia el centro sin depender de grúas en el fondo del cañón.</p>
+      </div>
+      <div class="factor-card">
+        <div class="factor-num">F · 04</div>
+        <div class="factor-title">Viento y nieve</div>
+        <p>El efecto Venturi en el cañón estrecho exige un análisis aerodinámico detallado. El tablero debe drenar rápidamente y resistir la carga acumulada de nieve en temporada alta.</p>
+      </div>
+      <div class="factor-card">
+        <div class="factor-num">F · 05</div>
+        <div class="factor-title">Impacto ambiental</div>
+        <p>El diseño debe minimizar la intervención del cauce del río y las riberas. Los materiales y colores deben integrarse con el entorno de roca y bosque ripario del cañón.</p>
+      </div>
+      <div class="factor-card">
+        <div class="factor-num">F · 06</div>
+        <div class="factor-title">Durabilidad</div>
+        <p>El transporte de sedimentos gruesos puede erosionar físicamente el concreto. Los cables y conexiones metálicas deben tener protección anticorrosión reforzada por la humedad permanente.</p>
+      </div>
+    </div>
+
+    <!-- FINAL VERDICT -->
+    <div class="final-verdict">
+      <div>
+        <div class="fv-label">Conclusión final</div>
+        <div class="fv-title">El <em>Puente Atirantado</em> como solución óptima</div>        
+        <p class="fv-desc">El Puente Atirantado propuesto para el Cañón Chicamocha representa la convergencia perfecta entre ingeniería de alto rendimiento y respeto por un entorno natural excepcional. Su capacidad para salvar grandes luces sin pilares en el cauce, su resistencia aerodinámica y su posibilidad de construcción desde las laderas lo hacen insustituible en este contexto geográfico.</p>
+        <img src="Gemini_Generated_Image_6ofx9u6ofx9u6ofx" alt="">
+    </div>
+      <div class="fv-stats">
+        <div class="fv-stat-row">
+          <div class="fv-stat-label">Tipo seleccionado</div>
+          <div class="fv-stat-val">Puente Atirantado</div>
+        </div>
+        <div class="fv-stat-row">
+          <div class="fv-stat-label">Característica del río</div>
+          <div class="fv-stat-val">Montaña · Curso Alto</div>
+        </div>
+        <div class="fv-stat-row">
+          <div class="fv-stat-label">Factor determinante</div>
+          <div class="fv-stat-val">Sin pilares en el cauce</div>
+        </div>
+        <div class="fv-stat-row">
+          <div class="fv-stat-label">Ubicación</div>
+          <div class="fv-stat-val">Cañón Chicamocha · Santander</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Ingeniería Civil · Universidad de Santander &nbsp;·&nbsp; Análisis estructural y tipología de puentes</p>
+</footer>
+
+</body>
+</html>
